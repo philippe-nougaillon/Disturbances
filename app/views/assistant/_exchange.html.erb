@@ -1,0 +1,19 @@
+<div class="mb-6" data-assistant-target="exchange">
+  <div class="flex justify-end">
+    <p class="bg-primary text-primary-content rounded-box px-4 py-2 max-w-[85%] whitespace-pre-line break-words"><%= exchange[:question] %></p>
+  </div>
+
+  <div class="flex justify-start mt-2">
+    <div class="assistant-answer bg-base-200 rounded-box px-4 py-3 max-w-full overflow-x-auto prose prose-sm max-w-none break-words prose-headings:mt-3 prose-headings:mb-1 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1 prose-li:my-0 prose-table:my-2">
+      <%= Assistant::RenderAnswer.call(exchange[:answer]) %>
+    </div>
+  </div>
+
+  <% if exchange[:searches].present? %>
+    <p class="assistant-searches text-xs text-gray-500 mt-1 ml-1">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Recherches faites :
+      <%= exchange[:searches].map { |search| search_summary(search) }.join(' · ') %>
+    </p>
+  <% end %>
+</div>

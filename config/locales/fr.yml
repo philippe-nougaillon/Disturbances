@@ -317,3 +317,52 @@ fr:
       title: Modification Filtre
     new:
       title: Nouveau Filtre
+  assistant:
+    show:
+      title: 'Assistant'
+    create:
+      title: 'Assistant'
+    # Noms des recherches de l'assistant et de leurs filtres, dits avec les mots des pages.
+    tools:
+      disturbances: 'Perturbations'
+      cancelled_trains: 'Suppressions'
+      services: 'Services'
+      live_stations: 'Gares en direct'
+      saved_filters: 'Filtres'
+      sources: 'Sources'
+      users: 'Utilisateurs'
+      audit_trail: 'Audit trail'
+    parameters:
+      from: 'du'
+      to: 'au'
+      station: 'gare'
+      trains: 'train(s)'
+      kind: 'perturbation'
+      min_delay: 'retard minimal en minutes'
+      exact_delay: 'retard en minutes'
+      information: 'information'
+      saved_filter: 'filtre'
+      my_stations_only: 'que mes gares'
+      include_duplicates: 'doublons compris'
+      group_by: 'décompte par'
+      rank_by: 'classé par nombre de'
+      mode: 'mode'
+      service_numbers: 'numéro de service'
+      late_only: 'collecte en retard'
+      person: 'personne'
+      admin: 'administrateur'
+      author: 'auteur'
+      record_type: 'type'
+      action: 'action'
+    rankings:
+      total: 'relevés'
+      trains: 'trains'
+    groupings:
+      day: 'jour'
+      month: 'mois'
+      station: 'gare'
+      disturbance: 'perturbation'
+      information: 'information'
+      train: 'train'
+      mode: 'mode'
+      destination: 'destination'

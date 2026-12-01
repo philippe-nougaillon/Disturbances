@@ -1,0 +1,4 @@
+<% if @exchanges.any? %>
+  <%= turbo_stream.append 'assistant_exchanges', partial: 'exchange', collection: @exchanges, as: :exchange %>
+<% end %>
+<%= turbo_stream.replace 'assistant_form', partial: 'form', locals: { history: @history } %>

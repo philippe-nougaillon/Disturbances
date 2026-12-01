@@ -74,6 +74,9 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
+
+  # Coupe le réseau pendant les tests : l'assistant y parle à un Mistral simulé, jamais au vrai.
+  gem "webmock"
 end
 
 gem 'net-http'
@@ -114,3 +117,8 @@ gem "discard", "~> 2.0"
 
 gem 'exception_notification'
 gem "mailgun-ruby", "~> 1.4"
+
+# Client des modèles de langage : l'assistant interroge Mistral par cette gem (elle demande Ruby 3.2 ou plus).
+gem "ruby_llm", "~> 2.1.1"
+# Met en forme le Markdown des réponses de l'assistant (titres, listes, tableaux).
+gem "redcarpet", "~> 3.6"

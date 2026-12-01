@@ -1,0 +1,21 @@
+<div class="w-full max-w-4xl mx-auto" data-controller="assistant">
+
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl text-primary mt-1 mb-4">
+      <i class="fa-solid fa-robot"></i>
+      Assistant
+    </h1>
+  </div>
+
+  <p class="text-sm text-gray-600">
+    Posez une question sur les perturbations, les suppressions, les services ou les gares en direct : l'assistant cherche
+    dans les mêmes listes que vous, avec les mêmes filtres, et ne lit que ce que votre compte peut voir.
+    Rien n'est conservé : la conversation disparaît quand vous quittez la page.
+  </p>
+
+  <div id="assistant_exchanges" class="my-6">
+    <%= render partial: 'exchange', collection: @exchanges, as: :exchange %>
+  </div>
+
+  <%= render 'form', history: @history %>
+</div>

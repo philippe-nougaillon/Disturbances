@@ -1,0 +1,21 @@
+<%= form_with url: assistant_path, id: 'assistant_form', data: { action: 'turbo:submit-start->assistant#wait' } do |form| %>
+  <%= hidden_field_tag :history, history, id: 'assistant_history' %>
+
+  <p class="hidden text-sm text-gray-600 mb-2" data-assistant-target="waiting">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    L'assistant cherche dans les données, cela peut prendre quelques secondes…
+  </p>
+
+  <div class="flex items-end gap-2">
+    <%= form.text_area :question,
+                       rows: 2,
+                       required: true,
+                       maxlength: AssistantController::QUESTION_LENGTH,
+                       placeholder: 'Par exemple : combien de trains ont été supprimés à Strasbourg la semaine dernière ?',
+                       class: 'textarea textarea-bordered w-full',
+                       'aria-label': 'Votre question',
+                       data: { assistant_target: 'question', action: 'keydown->assistant#send' } %>
+    <%= form.submit 'Demander', class: 'btn btn-primary', data: { assistant_target: 'submit', turbo_submits_with: 'Recherche…' } %>
+  </div>
+  <p class="text-xs text-gray-500 mt-1">Entrée pour envoyer, Maj + Entrée pour aller à la ligne.</p>
+<% end %>
