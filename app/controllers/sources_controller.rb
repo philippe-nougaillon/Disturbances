@@ -29,8 +29,8 @@ class SourcesController < ApplicationController
         format.html { redirect_to source_url(@source), notice: "Source créée avec succès." }
         format.json { render :show, status: :created, location: @source }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @source.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
+        format.json { render json: @source.errors, status: :unprocessable_content }
       end
     end
   end
@@ -42,8 +42,8 @@ class SourcesController < ApplicationController
         format.html { redirect_to source_url(@source), notice: "Source modifiée avec succès." }
         format.json { render :show, status: :ok, location: @source }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @source.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @source.errors, status: :unprocessable_content }
       end
     end
   end

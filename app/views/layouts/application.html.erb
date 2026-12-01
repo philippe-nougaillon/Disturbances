@@ -3,6 +3,8 @@
   <head>
     <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%# Turbo 8 précharge la page d'un lien dès son survol : coupé, pour ne pas lancer les requêtes lourdes (Suppressions, Statistiques) au passage de la souris. %>
+    <meta name="turbo-prefetch" content="false">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>

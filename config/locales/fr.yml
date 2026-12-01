@@ -269,6 +269,8 @@ fr:
       title: 'Perturbations'
     show:
       title: 'Détails pertubation'
+    edit:
+      title: 'Modification perturbation'
   pages:
     cancelled:
       title: 'Suppressions'

@@ -18,6 +18,10 @@ module Disturbances
     #
     config.time_zone = "Paris"
     config.i18n.default_locale = :fr
+
+    # L'application n'a aucune pièce jointe : sans ce réglage, Rails 8 écrit à chaque démarrage (donc à chaque
+    # passage du scraper) un avertissement réclamant la gem image_processing.
+    config.active_storage.variant_processor = :disabled
     
     # config.eager_load_paths << Rails.root.join("extras")
   end

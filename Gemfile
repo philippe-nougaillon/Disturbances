@@ -1,10 +1,10 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "2.7.8"
+ruby "4.0.10"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.0.0"
+gem "rails", "~> 8.1.4"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
@@ -13,7 +13,7 @@ gem "sprockets-rails"
 gem "pg", "~> 1.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", "~> 5.0"
+gem "puma", ">= 5.0"
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
@@ -50,12 +50,10 @@ gem "bootsnap", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", platforms: %i[ mri mingw x64_mingw ]
-  
+  gem "debug", platforms: %i[ mri windows ]
+
   # RSpec
-  %w[rspec-core rspec-expectations rspec-mocks rspec-rails rspec-support].each do |lib|
-    gem lib, git: "https://github.com/rspec/#{lib}.git", branch: 'main'
-  end
+  gem "rspec-rails", "~> 8.1"
   gem "dotenv-rails"
 end
 
@@ -68,13 +66,14 @@ group :development do
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
+
+  # Annotations de schéma en tête des modèles (successeur maintenu de la gem annotate, arrêtée avant Rails 8)
+  gem "annotaterb", "~> 4.26"
 end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
-  gem "selenium-webdriver"
-  gem "webdrivers"
 end
 
 gem 'net-http'
@@ -88,29 +87,30 @@ gem 'yaml_db'
 # Flexible authentication solution for Rails with Warden.
 gem 'devise'
 
-gem "tailwindcss-rails", "~> 2.0"
+gem "tailwindcss-rails", "~> 3.3"
 
 # Minimal authorization through OO design and pure Ruby classes
-gem "pundit", "~> 2.2"
+gem "pundit", "~> 2.5"
 
 # Audited (formerly acts_as_audited) is an ORM extension that logs all changes to your Rails models.
-gem "audited", "~> 5.0"
+gem "audited", "~> 5.8"
 
-gem "annotate", "~> 3.2"
-
-gem "active_decorator", "~> 1.4"
+gem "active_decorator", "~> 1.6"
 
 # Versioned database views for Rails
-gem "scenic", "~> 1.6"
-
-gem "composite_primary_keys", "~> 14.0"
+gem "scenic", "~> 1.9"
 
 gem 'page_title_helper'
-gem "tanakai", "~> 1.6"
+gem "tanakai", "~> 1.7"
+# Tanakai 1.7.5 lit le champ interne @server_url du client HTTP de Selenium, disparu à partir de
+# selenium-webdriver 4.46 : le scraper s'arrête alors à la première gare (« undefined method 'port' for nil »).
+gem "selenium-webdriver", "< 4.46"
+# Tanakai charge ostruct sans la déclarer : depuis Ruby 4.0, ce n'est plus une gem par défaut.
+gem "ostruct"
 
-gem "whenever", "~> 1.0"
+gem "whenever", "~> 1.1"
 
-gem "discard", "~> 1.4"
+gem "discard", "~> 2.0"
 
 gem 'exception_notification'
 gem "mailgun-ruby", "~> 1.4"

@@ -49,7 +49,7 @@ class DisturbancesToXls < ApplicationService
             perturbation.voie,
             perturbation.perturbation,
             perturbation.information,
-            (@with_payload ? perturbation.information_payload.to_s : nil),
+            (@with_payload ? PayloadText.call(perturbation.information_payload) : nil),
             perturbation.gare_id,
             perturbation.created_at, 
             perturbation.updated_at

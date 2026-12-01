@@ -29,8 +29,8 @@ class FiltersController < ApplicationController
         format.html { redirect_to filter_url(@filter), notice: "Filtre créé avec succès." }
         format.json { render :show, status: :created, location: @filter }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @filter.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
+        format.json { render json: @filter.errors, status: :unprocessable_content }
       end
     end
   end
@@ -42,8 +42,8 @@ class FiltersController < ApplicationController
         format.html { redirect_to filter_url(@filter), notice: "Filtre modifié avec succès." }
         format.json { render :show, status: :ok, location: @filter }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @filter.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @filter.errors, status: :unprocessable_content }
       end
     end
   end

@@ -29,8 +29,8 @@ class SourcesUsersController < ApplicationController
         format.html { redirect_to sources_user_url(@sources_user), notice: "Source / User créé avec succès." }
         format.json { render :show, status: :created, location: @sources_user }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @sources_user.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
+        format.json { render json: @sources_user.errors, status: :unprocessable_content }
       end
     end
   end
@@ -42,8 +42,8 @@ class SourcesUsersController < ApplicationController
         format.html { redirect_to sources_user_url(@sources_user), notice: "Source / User modifié avec succès." }
         format.json { render :show, status: :ok, location: @sources_user }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @sources_user.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @sources_user.errors, status: :unprocessable_content }
       end
     end
   end
@@ -61,7 +61,7 @@ class SourcesUsersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_sources_user
-      @sources_user = SourcesUser.find(params[:id])
+      @sources_user = SourcesUser.find(params.extract_value(:id, delimiter: SourcesUser.param_delimiter))
     end
 
     # Only allow a list of trusted parameters through.

@@ -94,8 +94,8 @@ class DisturbancesController < ApplicationController
         format.html { redirect_to disturbance_url(@disturbance), notice: "Perturbation créée avec succès." }
         format.json { render :show, status: :created, location: @disturbance }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @disturbance.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
+        format.json { render json: @disturbance.errors, status: :unprocessable_content }
       end
     end
   end
@@ -107,8 +107,8 @@ class DisturbancesController < ApplicationController
         format.html { redirect_to disturbance_url(@disturbance), notice: "Perturbation modifiée avec succès." }
         format.json { render :show, status: :ok, location: @disturbance }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @disturbance.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @disturbance.errors, status: :unprocessable_content }
       end
     end
   end
