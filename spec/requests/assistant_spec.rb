@@ -11,6 +11,7 @@ RSpec.describe 'Assistant', type: :request do
   let(:question) { 'Combien de perturbations à Strasbourg ?' }
   let(:turbo_stream) { { 'Accept' => 'text/vnd.turbo-stream.html, text/html' } }
   let(:member) { create_user }
+  let(:admin) { create_user(admin: true) }
   let(:strasbourg) { create_source(gare: 'Strasbourg', sens: 'Départ') }
 
   def ask(asked, history: nil, headers: turbo_stream)
@@ -46,15 +47,36 @@ RSpec.describe 'Assistant', type: :request do
   end
 
   describe 'un utilisateur' do
+    before { sign_in member }
+
+    it "n'a ni lien dans le menu ni accès à la page, et rien n'est demandé au modèle (critique)" do
+      get root_path
+      expect(response.body).to include('Déconnexion')
+      expect(response.body).not_to include('href="/assistant"')
+
+      get assistant_path
+      expect(response).to redirect_to(disturbances_path)
+      follow_redirect!
+      expect(response.body).to include('Vous n&#39;êtes pas autorisé à effectuer cette action.')
+
+      ask(question)
+      expect(response).to redirect_to(disturbances_path)
+      expect(a_request(:any, //)).not_to have_been_made
+    end
+  end
+
+  describe 'un administrateur' do
     before do
-      sign_in member
+      sign_in admin
       create_disturbance(source: strasbourg, train: '835001')
       create_disturbance(source: strasbourg, train: '835002')
     end
 
-    it "ouvre la page par son adresse, sans lien dans le menu, et y lit que rien n'est conservé" do
+    it "trouve le lien dans le menu de son compte, ouvre la page et y lit que rien n'est conservé" do
       get root_path
-      expect(response.body).not_to include('href="/assistant"')
+      html = Nokogiri::HTML(response.body)
+      expect(html.css('.navbar-end .dropdown-content a[href="/assistant"]').size).to eq 1
+      expect(html.css('a[href="/assistant"]').size).to eq 1
 
       get assistant_path
       expect(response).to have_http_status(:ok)
@@ -156,26 +178,6 @@ RSpec.describe 'Assistant', type: :request do
                                        'Il y a 2 relevés à Strasbourg.', 'Perturbations — gare : Strasbourg')
     end
 
-    it 'ne se voit proposer aucun outil d’administration (critique)' do
-      model_answering(text_response('Bonjour.'))
-
-      ask(question)
-
-      expect(offered_tools).to match_array %w[disturbances cancelled_trains services live_stations saved_filters]
-    end
-  end
-
-  describe 'un administrateur' do
-    before { sign_in create_user(admin: true) }
-
-    it 'ouvre la page par son adresse comme tout le monde, sans lien dans le menu' do
-      get root_path
-      expect(response.body).not_to include('href="/assistant"')
-
-      get assistant_path
-      expect(response).to have_http_status(:ok)
-    end
-
     it 'se voit proposer aussi les outils des pages d’administration' do
       model_answering(text_response('Bonjour.'))
 
@@ -188,16 +190,17 @@ RSpec.describe 'Assistant', type: :request do
   describe 'sans clé Mistral sur le serveur' do
     before do
       ENV.delete('MISTRAL_AI_API_KEY')
-      sign_in member
+      sign_in admin
     end
 
-    it "renvoie la page de l'assistant à l'accueil avec une explication" do
+    it "renvoie la page de l'assistant à l'accueil avec une explication, et n'en montre pas le lien" do
       get assistant_path
       expect(response).to redirect_to(root_path)
       ask(question)
       expect(response).to redirect_to(root_path)
       follow_redirect!
-      expect(response.body).to include('pas configuré sur ce serveur')
+      expect(response.body).to include('pas configuré sur ce serveur', 'href="/sources"')
+      expect(response.body).not_to include('href="/assistant"')
     end
   end
 end

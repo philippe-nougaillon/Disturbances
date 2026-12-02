@@ -49,6 +49,13 @@
                   <i class="fa-solid fa-arrows-left-right"></i>Sources/Users
                 <% end %>
               </li>
+              <% if MistralChat.configured? %>
+                <li>
+                  <%= link_to assistant_path, class:"w-full" do %>
+                    <i class="fa-solid fa-robot"></i>Assistant
+                  <% end %>
+                </li>
+              <% end %>
             <% end %>
             <li>
               <%= link_to filters_path, class:"w-full" do %>

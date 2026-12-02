@@ -1,7 +1,7 @@
-# L'assistant est ouvert à toute personne connectée : ce sont ses outils qui portent les droits de chacun.
+# L'assistant est réservé aux administrateurs. Ses outils gardent en plus les droits de chaque rôle.
 class AssistantPolicy < ApplicationPolicy
   def show?
-    user.present?
+    user&.admin?
   end
 
   def create?
